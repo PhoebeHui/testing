@@ -1,41 +1,33 @@
 import math
 import pytest
+import yaml
+
+with open("testdata/cal_data.yaml", "r", encoding = "utf-8") as f:
+    data = yaml.safe_load(f)
+
+add_data = data["add"]
+sub_data = data["sub"]
+mul_data = data["mul"]
+div_data = data["div"]
+
 
 @pytest.mark.smoke
-@pytest.mark.parametrize("a, b, expected", [
-    (1, 2, 3),
-    (-1, 1, 0),
-    (0, 0, 0),
-    (1, 99, 100),
-    (0.1, 0.2, 0.3)
-])
+@pytest.mark.parametrize("a, b, expected", add_data)
 def test_add(cal, a, b, expected):
     res = cal.add(a, b)
     assert math.isclose(res, expected, rel_tol=1e-6)
 
-@pytest.mark.parametrize("a, b , expected", [
-    (5, 2, 3),
-    (0, 5, -5),
-    (-0.1, -0.2, 0.1)
-])
+@pytest.mark.parametrize("a, b , expected", sub_data)
 def test_subtract(cal, a, b, expected):
     res = cal.subtract(a, b)
     assert math.isclose(res, expected, rel_tol=1e-6)
 
-@pytest.mark.parametrize("a, b, expected", [
-    (1, 2, 2),
-    (-2, -2, 4),
-    (0.3, 0.5, 0.15)
-])
+@pytest.mark.parametrize("a, b, expected", mul_data)
 def test_multiply(cal, a, b, expected):
     res = cal.multiply(a, b)
     assert math.isclose(res, expected, rel_tol=1e-6)
 
-@pytest.mark.parametrize("a, b, expected", [
-    (6, 3, 2),
-    (-2, 2, -1),
-    (0.5, 2, 0.25)
-])
+@pytest.mark.parametrize("a, b, expected", div_data)
 def test_divide_normal(cal, a, b, expected):
     res = cal.divide(a, b)
     assert math.isclose(res, expected, rel_tol=1e-6)
